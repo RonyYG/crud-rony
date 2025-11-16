@@ -6,21 +6,21 @@ import java.sql.SQLException;
 
 public class ConnectionFactory {
 
-    private static final String URL = "jdbc:mysql://localhost:3306/wawalu_db?serverTimezone=UTC&useSSL=false";
-    private static final String USER = "root";  // tu usuario MySQL
-    private static final String PASS = "1234";  // tu contraseña MySQL
+    private static final String URL = "jdbc:mysql://rony-mysql.cdw0sy0l6otr.us-east-1.rds.amazonaws.com:3306/wawalu_db?useSSL=false&serverTimezone=UTC";
+    private static final String USER = "admin";
+    private static final String PASS = "rony76605039";
 
-    // Método para obtener la conexión
     public static Connection getConnection() {
         try {
-            // Cargar el driver (opcional desde JDBC 4.0, pero recomendable)
             Class.forName("com.mysql.cj.jdbc.Driver");
-            return DriverManager.getConnection(URL, USER, PASS);
+            Connection cn = DriverManager.getConnection(URL, USER, PASS);
+            System.out.println("✅ Conexión exitosa a RDS");
+            return cn;
         } catch (ClassNotFoundException e) {
-            System.err.println("❌ Error: Driver MySQL no encontrado. Asegúrate de tener el conector en tu proyecto.");
+            System.err.println("❌ Driver MySQL no encontrado");
         } catch (SQLException e) {
-            System.err.println("❌ Error al conectar con la base de datos: " + e.getMessage());
+            System.err.println("❌ Error de conexión: " + e.getMessage());
         }
-        return null; // Si falla, retorna null
+        return null;
     }
 }

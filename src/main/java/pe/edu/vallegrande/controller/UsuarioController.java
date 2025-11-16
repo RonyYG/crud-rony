@@ -7,29 +7,35 @@ import java.util.List;
 
 public class UsuarioController {
 
-    private final UsuarioDAO dao;
+    private final UsuarioDAO dao = new UsuarioDAO();
 
-    public UsuarioController() {
-        dao = new UsuarioDAO();
+    // Insertar usuario
+    public boolean insertar(Usuario u) {
+        return dao.registrarUsuario(u);
     }
 
-    // ======================================
-    // MÉTODOS CRUD
-    // ======================================
-
+    // Listar usuarios
     public List<Usuario> listar() {
-        return dao.listar();
+        return dao.listarUsuarios();
     }
 
-    public void insertar(Usuario usuario) {
-        dao.insertar(usuario);
+    // Buscar usuario por ID
+    public Usuario buscarPorId(int id) {
+        return dao.buscarUsuarioPorId(id);
     }
 
-    public void actualizar(Usuario usuario) {
-        dao.actualizar(usuario);
+    // Actualizar usuario
+    public boolean actualizar(Usuario u) {
+        return dao.actualizarUsuario(u);
     }
 
-    public void eliminar(int id) {
-        dao.eliminar(id);
+    // Eliminar usuario
+    public boolean eliminar(int id) {
+        return dao.eliminarUsuario(id);
+    }
+
+    // Login
+    public Usuario login(String correo, String password) {
+        return dao.login(correo, password);
     }
 }

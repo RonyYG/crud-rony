@@ -50,18 +50,19 @@ public class UsuarioView extends JFrame {
         // Acción Agregar
         btnAgregar.addActionListener(e -> {
             Usuario nuevo = new Usuario(
-                    0,
-                    "Nuevo",
-                    "Usuario",
-                    "00000000",
-                    LocalDate.of(2000,1,1),
-                    "M",
-                    "",
-                    "",
-                    "",
-                    "Empleado",
-                    LocalDate.now(),
-                    true
+                    0,                          // id
+                    "Nuevo",                    // nombre
+                    "Usuario",                  // apellido
+                    "00000000",                 // dni
+                    LocalDate.of(2000, 1, 1),  // fechaNacimiento
+                    "M",                        // sexo
+                    "",                         // direccion
+                    "",                         // telefono
+                    "nuevo@mail.com",           // correo
+                    "1234",                     // password
+                    "Empleado",                 // rol
+                    LocalDate.now(),            // fechaIngreso
+                    true                        // activo
             );
             controller.insertar(nuevo);
             recargarTabla();
